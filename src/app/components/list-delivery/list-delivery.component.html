@@ -1,0 +1,45 @@
+<div class="row mt-4">
+  <div class="col-md-4 mb-3" *ngFor="let d of deliveries">
+    <div class="card p-3 shadow border-success border-2">
+
+      <!-- View Mode -->
+      <ng-container *ngIf="editingId !== d.id; else editForm">
+        <h5 class="text-success">
+          <i class="bi bi-person-vcard-fill"></i> Mr. {{ d.name }}
+        </h5>
+        <p class="mb-1">
+          <i class="bi bi-telephone-forward-fill text-success"></i> {{ d.phone }}
+        </p>
+        <p>
+          <i class="bi bi-geo-alt-fill text-success"></i> {{ d.location }}
+        </p>
+        <div class="d-flex justify-content-between mt-2">
+          <button class="btn btn-outline-success btn-sm" (click)="edit(d)">
+            <i class="bi bi-pencil-fill"></i> Edit
+          </button>
+          <button class="btn btn-outline-danger btn-sm" (click)="delete(d.id)">
+            <i class="bi bi-trash-fill"></i> Delete
+          </button>
+        </div>
+      </ng-container>
+
+      <!-- Edit Mode -->
+      <ng-template #editForm>
+        <div>
+          <input class="form-control mb-2 border-success" [(ngModel)]="editModel.name" placeholder="Full Name">
+          <input class="form-control mb-2 border-success" [(ngModel)]="editModel.phone" placeholder="Phone">
+          <input class="form-control mb-2 border-success" [(ngModel)]="editModel.location" placeholder="Location">
+          <div class="d-flex justify-content-between mt-2">
+            <button class="btn btn-success btn-sm" (click)="update()">
+              <i class="bi bi-check-circle-fill"></i> Save
+            </button>
+            <button class="btn btn-secondary btn-sm" (click)="cancelEdit()">
+              <i class="bi bi-arrow-counterclockwise"></i> Cancel
+            </button>
+          </div>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</div>
