@@ -13,7 +13,7 @@ import { FormsModule } from '@angular/forms';
 export class ListDeliveryComponent implements OnInit {
   deliveries: Delivery[] = [];
   editingId: number | null = null;
-  editModel: Delivery = { id: 0, name: '', phone: '', location: '' };
+  editModel: Delivery = { id: 0, name: '', phone: '', location: '', message: '' };
 
   constructor(private deliveryService: DeliveryService) {}
 
@@ -43,5 +43,9 @@ export class ListDeliveryComponent implements OnInit {
 
   refresh() {
     this.deliveries = this.deliveryService.getAll();
+  }
+
+  trackByDeliveryId(index: number, delivery: Delivery): number {
+    return delivery.id;
   }
 }

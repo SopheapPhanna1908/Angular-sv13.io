@@ -3,4 +3,5 @@ export interface Delivery {
   name: string;
   phone: string;
   location: string;
+  message?: string;
 }

@@ -1,45 +1,148 @@
-<div class="row mt-4">
-  <div class="col-md-4 mb-3" *ngFor="let d of deliveries">
-    <div class="card p-3 shadow border-success border-2">
+<div class="deliveries-container">
+  <!-- Empty State -->
+  <div *ngIf="deliveries.length === 0" class="empty-state">
+    <div class="empty-icon">
+      <i class="bi bi-truck"></i>
+    </div>
+    <h3>No Deliveries Yet</h3>
+    <p>Start by adding your first delivery order using the form above.</p>
+  </div>
 
+  <!-- Deliveries Grid -->
+  <div class="deliveries-grid" *ngIf="deliveries.length > 0">
+    <div class="delivery-card" *ngFor="let d of deliveries; trackBy: trackByDeliveryId">
       <!-- View Mode -->
       <ng-container *ngIf="editingId !== d.id; else editForm">
-        <h5 class="text-success">
-          <i class="bi bi-person-vcard-fill"></i> Mr. {{ d.name }}
-        </h5>
-        <p class="mb-1">
-          <i class="bi bi-telephone-forward-fill text-success"></i> {{ d.phone }}
-        </p>
-        <p>
-          <i class="bi bi-geo-alt-fill text-success"></i> {{ d.location }}
-        </p>
-        <div class="d-flex justify-content-between mt-2">
-          <button class="btn btn-outline-success btn-sm" (click)="edit(d)">
-            <i class="bi bi-pencil-fill"></i> Edit
+        <div class="card-header">
+          <div class="customer-info">
+            <div class="customer-avatar">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="customer-details">
+              <h4>{{ d.name }}</h4>
+              <span class="delivery-id">#{{ d.id }}</span>
+            </div>
+          </div>
+          <div class="card-status">
+            <span class="status-badge pending">Pending</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="info-item">
+            <div class="info-icon phone">
+              <i class="bi bi-telephone-fill"></i>
+            </div>
+            <div class="info-content">
+              <span class="info-label">Phone</span>
+              <span class="info-value">{{ d.phone }}</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon location">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div class="info-content">
+              <span class="info-label">Location</span>
+              <span class="info-value">{{ d.location }}</span>
+            </div>
+          </div>
+
+          <div class="info-item" *ngIf="d.message">
+            <div class="info-icon message">
+              <i class="bi bi-chat-left-text-fill"></i>
+            </div>
+            <div class="info-content">
+              <span class="info-label">Notes</span>
+              <span class="info-value">{{ d.message }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-action edit" (click)="edit(d)" title="Edit Delivery">
+            <i class="bi bi-pencil-fill"></i>
+            <span>Edit</span>
           </button>
-          <button class="btn btn-outline-danger btn-sm" (click)="delete(d.id)">
-            <i class="bi bi-trash-fill"></i> Delete
+          <button class="btn-action delete" (click)="delete(d.id)" title="Delete Delivery">
+            <i class="bi bi-trash-fill"></i>
+            <span>Delete</span>
           </button>
         </div>
       </ng-container>
 
       <!-- Edit Mode -->
       <ng-template #editForm>
-        <div>
-          <input class="form-control mb-2 border-success" [(ngModel)]="editModel.name" placeholder="Full Name">
-          <input class="form-control mb-2 border-success" [(ngModel)]="editModel.phone" placeholder="Phone">
-          <input class="form-control mb-2 border-success" [(ngModel)]="editModel.location" placeholder="Location">
-          <div class="d-flex justify-content-between mt-2">
-            <button class="btn btn-success btn-sm" (click)="update()">
-              <i class="bi bi-check-circle-fill"></i> Save
+        <div class="edit-form">
+          <div class="edit-header">
+            <h4>Edit Delivery</h4>
+            <span class="delivery-id">#{{ editModel.id }}</span>
+          </div>
+          
+          <div class="edit-fields">
+            <div class="field-group">
+              <label class="field-label">
+                <i class="bi bi-person-fill"></i>
+                Full Name
+              </label>
+              <input 
+                class="field-input" 
+                [(ngModel)]="editModel.name" 
+                placeholder="Enter customer name"
+              >
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">
+                <i class="bi bi-telephone-fill"></i>
+                Phone Number
+              </label>
+              <input 
+                class="field-input" 
+                [(ngModel)]="editModel.phone" 
+                placeholder="Enter phone number"
+              >
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">
+                <i class="bi bi-geo-alt-fill"></i>
+                Location
+              </label>
+              <input 
+                class="field-input" 
+                [(ngModel)]="editModel.location" 
+                placeholder="Enter delivery location"
+              >
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">
+                <i class="bi bi-chat-left-text-fill"></i>
+                Notes
+              </label>
+              <textarea 
+                class="field-textarea" 
+                [(ngModel)]="editModel.message" 
+                placeholder="Add any special instructions"
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="edit-actions">
+            <button class="btn-save" (click)="update()">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Save Changes</span>
             </button>
-            <button class="btn btn-secondary btn-sm" (click)="cancelEdit()">
-              <i class="bi bi-arrow-counterclockwise"></i> Cancel
+            <button class="btn-cancel" (click)="cancelEdit()">
+              <i class="bi bi-x-circle-fill"></i>
+              <span>Cancel</span>
             </button>
           </div>
         </div>
       </ng-template>
-
     </div>
   </div>
 </div>

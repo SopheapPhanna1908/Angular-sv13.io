@@ -1,0 +1,187 @@
+  .app-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--color-primary-400) 0%, var(--color-primary-700) 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .app-header {
+    background: var(--color-surface);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1rem 0;
+    box-shadow: 0 4px 20px var(--color-surface-shadow);
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-image {
+    height: 3rem;
+    width: auto;
+    animation: bounce 2s infinite;
+  }
+
+  .logo-text h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-700));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo-text p {
+    margin: 0;
+    color: var(--color-muted-text);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+
+  .main-content {
+    padding: 2rem 0;
+    color: var(--color-text);
+  }
+
+  .add-delivery-section {
+    margin-bottom: 3rem;
+  }
+
+  .deliveries-section {
+    background: var(--color-surface);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px var(--color-surface-shadow);
+    backdrop-filter: blur(10px);
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--color-surface-border);
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+  }
+
+  .theme-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 120px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-700));
+    color: #ffffff;
+    border: none;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    box-shadow: 0 6px 18px var(--color-surface-shadow);
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+  }
+
+  .theme-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 12px var(--color-surface-shadow);
+  }
+
+  .theme-button span {
+    position: relative;
+    z-index: 2;
+    font-size: 0.9rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* Sliding thumb */
+  .theme-button::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 32px;
+    height: 32px;
+    background: #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    transition: transform 0.25s ease;
+    z-index: 1;
+  }
+
+  /* Move thumb when dark mode is active */
+  .theme-button.is-dark::after { transform: translateX(80px); }
+  html.dark .theme-button::after { transform: translateX(80px); }
+
+  /* Reduced label visibility to emphasize active side */
+  html:not(.dark) .theme-button span:nth-child(1) { opacity: 0.9; }
+  html:not(.dark) .theme-button span:nth-child(2) { opacity: 0.6; }
+  html.dark .theme-button span:nth-child(1) { opacity: 0.6; }
+  html.dark .theme-button span:nth-child(2) { opacity: 0.95; }
+  .theme-button.is-dark span:nth-child(1) { opacity: 0.6; }
+  .theme-button.is-dark span:nth-child(2) { opacity: 0.95; }
+
+  .theme-button:hover {
+    opacity: 0.98;
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-10px);
+    }
+    60% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header-content {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .logo-text h1 {
+      font-size: 1.5rem;
+    }
+    
+    .main-content {
+      padding: 1rem 0;
+    }
+    
+    .deliveries-section {
+      padding: 1rem;
+      margin: 0 1rem;
+    }
+  }

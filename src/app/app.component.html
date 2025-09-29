@@ -1,5 +1,43 @@
-<div class="container mt-4">
-  <h2 class="text-center text-success">🚚 SETEC Delivery Management System</h2>
-  <app-add-delivery></app-add-delivery>
-  <app-list-delivery></app-list-delivery>
+<div class="app-container">
+  <!-- Header Section -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo-icon">
+            <img src="assets/images/SETECApp.png" alt="SETEC Delivery Logo" class="logo-image">
+          </div>
+          <div class="logo-text">
+            <h1>SETEC Delivery</h1>
+            <p>Management System</p>
+          </div>
+        </div>
+        <div class="theme-toggle">
+          <button type="button" (click)="toggleTheme()" [attr.aria-label]="isDark ? 'Switch to light mode' : 'Switch to dark mode'" class="theme-button" [class.is-dark]="isDark">
+            <span *ngIf="!isDark">🌙 Dark</span>
+            <span *ngIf="isDark">☀️ Light</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Add Delivery Section -->
+      <section class="add-delivery-section">
+        <app-add-delivery></app-add-delivery>
+      </section>
+
+      <!-- Deliveries List Section -->
+      <section class="deliveries-section">
+        <div class="section-header">
+          <h2>Delivery Orders</h2>
+        </div>
+        <app-list-delivery></app-list-delivery>
+      </section>
+    </div>
+  </main>
+
 </div>

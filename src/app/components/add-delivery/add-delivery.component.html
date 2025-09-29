@@ -1,93 +1,117 @@
-<form #deliveryForm="ngForm" (ngSubmit)="add()" novalidate>
-  <div class="container mt-4">
-    <div class="row">
-      <!-- Image (Left) -->
-      <div class="col-md-5 d-flex align-items-center justify-content-center">
-        <img src="https://i.ibb.co/1Y3W9Q1w/SETEC-App.png" alt="Delivery" class="img-fluid rounded shadow" />
+<div class="add-delivery-container">
+  <div class="form-wrapper">
+    <div class="form-header">
+      <div class="form-icon">
+        <i class="bi bi-truck"></i>
       </div>
-
-      <!-- Form (Right) -->
-      <div class="col-md-6">
-        <div class="card p-4 shadow border-success border-2">
-          <h4 class="mb-3 text-success">
-            <i class="bi bi-truck"></i> Add Delivery
-          </h4>
-
-          <!-- Full Name -->
-          <div class="input-group my-2">
-            <span class="input-group-text bg-success text-white">
-              <i class="bi bi-person-fill"></i>
-            </span>
-            <input
-              name="name"
-              #nameModel="ngModel"
-              [(ngModel)]="name"
-              required
-              type="text"
-              class="form-control"
-              placeholder="Enter your Full Name"
-              [class.is-invalid]="nameModel.invalid && nameModel.touched"
-            />
-          </div>
-          <div *ngIf="nameModel.invalid && nameModel.touched" class="text-danger small">
-            Name is required.
-          </div>
-
-          <!-- Phone -->
-          <div class="input-group my-2">
-            <span class="input-group-text bg-success text-white">
-              <i class="bi bi-telephone-fill"></i>
-            </span>
-            <input
-              name="phone"
-              #phoneModel="ngModel"
-              [(ngModel)]="phone"
-              required
-              type="text"
-              class="form-control"
-              placeholder="Enter your Phone Number"
-              [class.is-invalid]="phoneModel.invalid && phoneModel.touched"
-            />
-          </div>
-          <div *ngIf="phoneModel.invalid && phoneModel.touched" class="text-danger small">
-            Phone is required.
-          </div>
-
-          <!-- Location -->
-          <div class="input-group my-2">
-            <span class="input-group-text bg-success text-white">
-              <i class="bi bi-geo-alt-fill"></i>
-            </span>
-            <input
-              name="location"
-              #locationModel="ngModel"
-              [(ngModel)]="location"
-              required
-              type="text"
-              class="form-control"
-              placeholder="Enter your Location"
-              [class.is-invalid]="locationModel.invalid && locationModel.touched"
-            />
-          </div>
-          <div *ngIf="locationModel.invalid && locationModel.touched" class="text-danger small">
-            Location is required.
-          </div>
-
-          <!-- Submit and Clear Buttons -->
-          <div class="d-flex gap-2 mt-3">
-            <button
-              class="btn btn-success w-100"
-              type="submit"
-              [disabled]="deliveryForm.invalid"
-            >
-              <i class="bi bi-plus-circle-fill"></i> Add Delivery
-            </button>
-            <button class="btn btn-danger w-50" type="button" (click)="clearForm()">
-              <i class="bi bi-x-circle-fill"></i> Clear
-            </button>
-          </div>
-        </div>
+      <div class="form-title">
+        <h2>Create New Delivery</h2>
+        <p>Fill in the details below to add a new delivery order</p>
       </div>
     </div>
+
+    <form #deliveryForm="ngForm" (ngSubmit)="add()" novalidate class="delivery-form">
+      <div class="form-grid">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label class="form-label">
+            <i class="bi bi-person-fill"></i>
+            Full Name
+          </label>
+          <input
+            name="name"
+            #nameModel="ngModel"
+            [(ngModel)]="name"
+            required
+            type="text"
+            class="form-input"
+            placeholder="Enter customer's full name"
+            [class.error]="nameModel.invalid && nameModel.touched"
+          />
+          <div *ngIf="nameModel.invalid && nameModel.touched" class="error-message">
+            <i class="bi bi-exclamation-circle"></i>
+            Name is required
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label class="form-label">
+            <i class="bi bi-telephone-fill"></i>
+            Phone Number
+          </label>
+          <input
+            name="phone"
+            #phoneModel="ngModel"
+            [(ngModel)]="phone"
+            required
+            type="tel"
+            class="form-input"
+            placeholder="Enter phone number"
+            [class.error]="phoneModel.invalid && phoneModel.touched"
+          />
+          <div *ngIf="phoneModel.invalid && phoneModel.touched" class="error-message">
+            <i class="bi bi-exclamation-circle"></i>
+            Phone number is required
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label class="form-label">
+            <i class="bi bi-geo-alt-fill"></i>
+            Delivery Location
+          </label>
+          <input
+            name="location"
+            #locationModel="ngModel"
+            [(ngModel)]="location"
+            required
+            type="text"
+            class="form-input"
+            placeholder="Enter delivery address"
+            [class.error]="locationModel.invalid && locationModel.touched"
+          />
+          <div *ngIf="locationModel.invalid && locationModel.touched" class="error-message">
+            <i class="bi bi-exclamation-circle"></i>
+            Location is required
+          </div>
+        </div>
+
+        <!-- Message (optional) -->
+        <div class="form-group full-width">
+          <label class="form-label">
+            <i class="bi bi-chat-text-fill"></i>
+            Additional Notes
+            <span class="optional">(Optional)</span>
+          </label>
+          <textarea
+            name="message"
+            [(ngModel)]="message"
+            class="form-textarea"
+            placeholder="Add any special instructions or notes for the delivery"
+            rows="4"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button
+          class="btn-primary"
+          type="submit"
+          [disabled]="deliveryForm.invalid"
+          [class.loading]="isSubmitting"
+        >
+          <i class="bi bi-plus-circle-fill" *ngIf="!isSubmitting"></i>
+          <i class="bi bi-hourglass-split" *ngIf="isSubmitting"></i>
+          {{ isSubmitting ? 'Adding...' : 'Add Delivery' }}
+        </button>
+        <button class="btn-secondary" type="button" (click)="clearForm()">
+          <i class="bi bi-arrow-clockwise"></i>
+          Clear Form
+        </button>
+      </div>
+    </form>
   </div>
-</form>
+</div>
